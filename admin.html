@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>YVC Admin Panel | Youth Voice Council</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-bg">
+    <div class="login-orb login-orb-1"></div>
+    <div class="login-orb login-orb-2"></div>
+  </div>
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-badge">YVC</div>
+      <div>
+        <strong>Youth Voice Council</strong>
+        <span>Admin Panel</span>
+      </div>
+    </div>
+    <h1 class="login-title">Welcome Back</h1>
+    <p class="login-sub">Sign in to access the admin dashboard</p>
+    <form id="loginForm" class="login-form" novalidate>
+      <div class="lf-group">
+        <label>Username</label>
+        <input type="text" id="loginUser" placeholder="admin" autocomplete="username" required/>
+      </div>
+      <div class="lf-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" required/>
+        <button type="button" class="pw-toggle" id="pwToggle">👁</button>
+      </div>
+      <div id="loginError" class="login-error" style="display:none">Invalid credentials. Try admin / admin123</div>
+      <button type="submit" class="btn-login" id="loginBtn">Sign In</button>
+    </form>
+    <p class="login-hint">Default: <strong>admin</strong> / <strong>admin123</strong></p>
+    <a href="index.html" class="back-link">← Back to Website</a>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminApp" class="admin-app" style="display:none">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-badge">YVC</div>
+      <div>
+        <strong>Youth Voice Council</strong>
+        <span>Admin Panel</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="snav-item active" data-tab="overview">
+        <span class="snav-icon">📊</span> Overview
+      </a>
+      <a href="#" class="snav-item" data-tab="registrations">
+        <span class="snav-icon">📋</span> Registrations
+        <span class="snav-badge" id="regBadge">0</span>
+      </a>
+      <a href="#" class="snav-item" data-tab="messages">
+        <span class="snav-icon">💬</span> Messages
+        <span class="snav-badge" id="msgBadge">0</span>
+      </a>
+      <a href="#" class="snav-item" data-tab="content">
+        <span class="snav-icon">✏️</span> Edit Content
+      </a>
+      <a href="#" class="snav-item" data-tab="team">
+        <span class="snav-icon">👥</span> Team Members
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" class="snav-item">
+        <span class="snav-icon">🌐</span> View Site
+      </a>
+      <button class="snav-item logout-btn" id="logoutBtn">
+        <span class="snav-icon">🚪</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <div class="header-title">
+        <h2 id="headerTitle">Overview</h2>
+        <p id="headerSub">Welcome back, admin</p>
+      </div>
+      <div class="header-actions">
+        <span class="header-time" id="headerTime"></span>
+        <span class="admin-user">👤 admin</span>
+      </div>
+    </header>
+
+    <!-- OVERVIEW TAB -->
+    <div class="tab-content" id="tab-overview">
+      <div class="stat-cards">
+        <div class="stat-card stat-green">
+          <div class="stat-icon">📋</div>
+          <div class="stat-info">
+            <div class="stat-num" id="totalReg">0</div>
+            <div class="stat-label">Total Registrations</div>
+          </div>
+        </div>
+        <div class="stat-card stat-orange">
+          <div class="stat-icon">💬</div>
+          <div class="stat-info">
+            <div class="stat-num" id="totalMsg">0</div>
+            <div class="stat-label">Total Messages</div>
+          </div>
+        </div>
+        <div class="stat-card stat-blue">
+          <div class="stat-icon">🏠</div>
+          <div class="stat-info">
+            <div class="stat-num" id="withAccom">0</div>
+            <div class="stat-label">With Accommodation</div>
+          </div>
+        </div>
+        <div class="stat-card stat-purple">
+          <div class="stat-icon">🏫</div>
+          <div class="stat-info">
+            <div class="stat-num" id="uniqueInst">0</div>
+            <div class="stat-label">Unique Institutions</div>
+          </div>
+        </div>
+      </div>
+      <div class="overview-grid">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>Recent Registrations</h3>
+            <button class="link-btn" data-switch="registrations">View All →</button>
+          </div>
+          <div id="recentRegs" class="mini-table-wrap"></div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>Recent Messages</h3>
+            <button class="link-btn" data-switch="messages">View All →</button>
+          </div>
+          <div id="recentMsgs" class="mini-table-wrap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGISTRATIONS TAB -->
+    <div class="tab-content" id="tab-registrations" style="display:none">
+      <div class="tab-toolbar">
+        <input type="text" class="search-input" id="regSearch" placeholder="Search registrations…"/>
+        <select class="filter-select" id="regFilter">
+          <option value="">All Packages</option>
+          <option>With Accommodation</option>
+          <option>Without Accommodation</option>
+        </select>
+        <button class="btn-export" id="exportRegBtn">⬇ Export CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="regTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>University</th>
+              <th>City</th>
+              <th>Package</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="regTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MESSAGES TAB -->
+    <div class="tab-content" id="tab-messages" style="display:none">
+      <div class="tab-toolbar">
+        <input type="text" class="search-input" id="msgSearch" placeholder="Search messages…"/>
+        <button class="btn-export" id="exportMsgBtn">⬇ Export CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="msgTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>University</th>
+              <th>Message</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="msgTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CONTENT TAB -->
+    <div class="tab-content" id="tab-content" style="display:none">
+      <div class="content-grid">
+        <div class="dash-card">
+          <h3>Hero Section</h3>
+          <div class="edit-form">
+            <div class="ef-group">
+              <label>Hero Badge Text</label>
+              <input type="text" id="ec_badge" placeholder="India's Biggest Lok Sabha Event"/>
+            </div>
+            <div class="ef-group">
+              <label>Hero Subtitle</label>
+              <input type="text" id="ec_subtitle" placeholder="India's Biggest Lok Sabha Youth Parliament 2026 · New Delhi"/>
+            </div>
+            <button class="btn-save" onclick="saveContent()">Save Hero</button>
+          </div>
+        </div>
+        <div class="dash-card">
+          <h3>Event Dates</h3>
+          <div class="edit-form">
+            <div class="ef-group">
+              <label>Event Start Date</label>
+              <input type="date" id="ec_startDate"/>
+            </div>
+            <div class="ef-group">
+              <label>Event End Date</label>
+              <input type="date" id="ec_endDate"/>
+            </div>
+            <div class="ef-group">
+              <label>Venue</label>
+              <input type="text" id="ec_venue" placeholder="New Delhi, India"/>
+            </div>
+            <button class="btn-save" onclick="saveContent()">Save Dates</button>
+          </div>
+        </div>
+        <div class="dash-card content-full">
+          <h3>Agenda / Committee Topic</h3>
+          <div class="edit-form">
+            <div class="ef-group">
+              <label>Committee Name</label>
+              <input type="text" id="ec_committee" placeholder="Lok Sabha"/>
+            </div>
+            <div class="ef-group">
+              <label>Agenda Topic</label>
+              <textarea id="ec_agenda" rows="4" placeholder="Deliberation on…"></textarea>
+            </div>
+            <button class="btn-save" onclick="saveContent()">Save Agenda</button>
+          </div>
+        </div>
+        <div class="dash-card">
+          <h3>Brochure Link</h3>
+          <div class="edit-form">
+            <div class="ef-group">
+              <label>Brochure / PDF URL</label>
+              <input type="url" id="ec_brochure" placeholder="https://…"/>
+            </div>
+            <button class="btn-save" onclick="saveContent()">Save Brochure</button>
+          </div>
+        </div>
+        <div class="dash-card">
+          <h3>Timeline Events</h3>
+          <div class="edit-form">
+            <div id="timelineEditor">
+              <!-- Dynamic -->
+            </div>
+            <button class="btn-outline-sm" onclick="addTimelineItem()">+ Add Item</button>
+            <button class="btn-save" onclick="saveTimeline()">Save Timeline</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM TAB -->
+    <div class="tab-content" id="tab-team" style="display:none">
+      <div class="tab-toolbar">
+        <button class="btn-export" id="addMemberBtn">+ Add Member</button>
+      </div>
+      <div class="team-admin-grid" id="teamAdminGrid"></div>
+
+      <!-- Add Member Modal -->
+      <div class="modal-overlay" id="memberModal" style="display:none">
+        <div class="modal-card">
+          <h3 id="modalTitle">Add Team Member</h3>
+          <div class="ef-group">
+            <label>Full Name</label>
+            <input type="text" id="tm_name" placeholder="Full name"/>
+          </div>
+          <div class="ef-group">
+            <label>Role / Designation</label>
+            <input type="text" id="tm_role" placeholder="Secretary General"/>
+          </div>
+          <div class="ef-group">
+            <label>Organization</label>
+            <input type="text" id="tm_org" placeholder="Youth Voice Council"/>
+          </div>
+          <input type="hidden" id="tm_edit_idx" value="-1"/>
+          <div class="modal-actions">
+            <button class="btn-save" id="saveMemberBtn">Save</button>
+            <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="confirmModal" style="display:none">
+  <div class="modal-card confirm-card">
+    <h3>Confirm Delete</h3>
+    <p id="confirmMsg">Are you sure you want to delete this entry?</p>
+    <div class="modal-actions">
+      <button class="btn-danger" id="confirmYes">Delete</button>
+      <button class="btn-cancel" id="confirmNo">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
